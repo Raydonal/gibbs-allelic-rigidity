@@ -1,0 +1,7 @@
+# verify/verify_paper.py, certificate/check_certificate.py and simulation/ need only the
+# Python standard library (>= 3.8).  The rest:
+sympy>=1.12        # certificate/derive_certificate.py (tested with 1.14.0)
+numpy>=1.24        # figures/make_figures.py          (tested with 2.2.6)
+matplotlib>=3.7    # figures/make_figures.py          (tested with 3.10.9)
+scipy>=1.10        # optional: exact chi-square p-values in simulation/ (tested with 1.15.3)
+# certificate/check_certificate.R needs R >= 4.0 with jsonlite and gmp

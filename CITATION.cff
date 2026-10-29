@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or the certificates, please cite the paper."
+title: "gibbs-allelic-rigidity: code and certificates for 'Gibbs-type allelic partitions of Lambda-coalescents: a rigidity theorem'"
+version: 1.0.0
+date-released: 2026-10-29
+license: MIT
+repository-code: "https://github.com/Raydonal/gibbs-allelic-rigidity"
+authors:
+  - family-names: Albuquerque
+    given-names: Roberta R.
+  - family-names: Macêdo
+    given-names: Antônio M. S.
+  - family-names: Ospina
+    given-names: Raydonal
+preferred-citation:
+  type: article
+  title: "Gibbs-type allelic partitions of Lambda-coalescents: a rigidity theorem"
+  authors:
+    - family-names: Albuquerque
+      given-names: Roberta R.
+    - family-names: Macêdo
+      given-names: Antônio M. S.
+    - family-names: Ospina
+      given-names: Raydonal
+  year: 2026
+  notes: "Manuscript."

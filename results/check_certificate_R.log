@@ -1,0 +1,16 @@
+
+certificate-d3.json
+   N: 1520 monomials, total degree 32, smallest coefficient 96, all positive   OK
+   D: 2480 monomials, total degree 32, smallest coefficient 768, all positive   OK
+   face h1=0: 95 and 155 monomials free of c; face h1=1: degree 15 in c for both   OK
+   k*N/D at (a,b,c) = (1,1,1): 112605632/1310683390625 
+
+certificate-d3-negative.json
+   N: 1584 monomials, total degree 37, smallest coefficient 26264, all positive   OK
+   D: 3808 monomials, total degree 44, smallest coefficient 5607168, all positive   OK
+   face h1=0: 99 and 238 monomials free of c; face h1=1: degree 15 in c for both   OK
+   k*N/D at (a,b,c) = (1,1,1): 409/136541370 
+
+All checks passed.
+Python EPPF recursion: Def_6(sigma=1/2, theta=1, h1=1/2) = 112605632/1310683390625
+Python EPPF recursion: Def_6(sigma=-1,  theta=1, h1=1/2) = 409/136541370

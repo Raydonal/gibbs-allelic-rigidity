@@ -1,0 +1,20 @@
+route 1 (eq:eppf-rec + lem:dictionary + eq:forward) ...   [0s]
+route 2 (labelled first-step analysis, sector d=2 solved directly) ...   [4s]
+comparing the two routes as rational functions ...   [390s]
+   h2, h3, h4: route 1 - route 2 cancels to 0   OK   [437s]
+   Def_6:      both routes give the same reduced k*N/D, coefficient by coefficient   OK   [1177s]
+N: 1584 monomials, total degree 37, smallest coefficient 26264, signs (+,-) = (1584, 0)   [1177s]
+D: 3808 monomials, total degree 44, smallest coefficient 5607168, signs (+,-) = (3808, 0)   [1177s]
+   Def_6 = 1 * N/D   [1177s]
+   all coefficients positive  =>  Def_6 > 0 on the open box (sigma < 0)   OK   [1177s]
+   face h1=0: c=0 leaves 99 and 238 monomials, all positive   OK   [1179s]
+   face h1=1: N, D of equal degree 15 in c, leading coefficients positive   OK   [1188s]
+   h2, h3, h4: positive-coefficient quotients, equal degree in c   OK   [1199s]
+   N: all 1584 coefficients identical to data/certificate-d3-negative.json   OK   [1199s]
+   D: all 3808 coefficients identical to data/certificate-d3-negative.json   OK   [1199s]
+sigma = -infinity: route 2 with per-class factor 1 ...   [1199s]
+   N_inf: 176 monomials, D_inf: 272 monomials, all positive: True   [1216s]
+wrote results/certificate-d3-negative.regenerated.json   [1217s]
+
+All checks passed.
+exit 0
