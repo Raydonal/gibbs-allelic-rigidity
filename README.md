@@ -1,7 +1,7 @@
 # gibbs-allelic-rigidity
 
 Code, data and figures for *Gibbs-type allelic partitions of Λ-coalescents: a rigidity theorem*,
-by R. R. Albuquerque, A. M. S. Macêdo and R. Ospina (2026, manuscript submitted to The Annals of Applied Probability).
+by R. R. Albuquerque, A. M. S. Macêdo and R. Ospina (2026, manuscript prepared for submission).
 
 [Project page](https://raydonal.github.io/gibbs-allelic-rigidity/) · [Paper status](#how-to-cite) · [Licence](#licence)
 
@@ -157,7 +157,7 @@ and gmp; Linux x86-64, 4 cores, 16 GB. The symbolic derivations are single-threa
 
 ## How to cite
 
-The paper is a manuscript submitted to The Annals of Applied Probability (2026); it has no DOI yet.
+The paper is a manuscript prepared for submission (2026); it has no DOI yet.
 `CITATION.cff` carries the metadata (GitHub's "Cite this repository" reads it).
 
 ```bibtex
