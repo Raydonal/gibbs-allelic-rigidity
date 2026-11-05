@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gibbs-type allelic partitions of Λ-coalescents: code and certificates</title>
+<meta name="description" content="Code, data and figures for a rigidity theorem on Gibbs-type allelic partitions of Lambda-coalescents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400&display=swap">
+<style>
+/* Layout: single reading column, 44rem, quiet rules between sections; figures in a responsive grid. */
+:root{
+  --bg:#fbfbf9; --fg:#1d2127; --muted:#566070; --rule:#d9dce1; --accent:#1f4e79; --code-bg:#eef0f3; --card:#ffffff;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14181d; --fg:#e4e7eb; --muted:#9aa5b4; --rule:#2c333c; --accent:#8fbbe6; --code-bg:#1d232b; --card:#1a1f26; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14181d; --fg:#e4e7eb; --muted:#9aa5b4; --rule:#2c333c; --accent:#8fbbe6; --code-bg:#1d232b; --card:#1a1f26; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:1.0625rem;line-height:1.65;
+  padding-block:2.5rem 4rem;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main,header.top,footer{max-width:44rem;margin-inline:auto}
+header.top{padding-bottom:1.5rem;border-bottom:1px solid var(--rule)}
+.kicker{font-family:var(--sans);font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 .75rem}
+h1{font-size:clamp(1.65rem,5vw,2.3rem);line-height:1.2;font-weight:600;margin:0 0 1rem;text-wrap:balance}
+h2{font-family:var(--sans);font-size:1.3rem;font-weight:600;margin:0 0 .75rem;text-wrap:balance}
+h3{font-family:var(--sans);font-size:1rem;font-weight:600;margin:1.25rem 0 .4rem}
+section{padding-block:1.75rem;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+p{margin:0 0 1rem}
+.authors{margin:0 0 .25rem}
+.status{font-family:var(--sans);color:var(--muted);margin:0}
+a{color:var(--accent);text-underline-offset:.15em}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+nav.links{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;margin-top:1rem;font-family:var(--sans)}
+code,pre{font-family:var(--mono);font-size:.875rem}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:3px}
+pre{background:var(--code-bg);padding:.9rem 1rem;border-radius:4px;overflow-x:auto;line-height:1.5;margin:0 0 1rem}
+pre code{background:none;padding:0}
+.lead{font-size:1.15rem}
+.table-wrap{overflow-x:auto;margin:0 0 1rem}
+table{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:.95rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.45rem .7rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+ol.levels{padding-left:1.2rem;margin:0 0 1rem}
+ol.levels li{margin-bottom:.6rem}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 1.25rem;margin:0}
+.figs figure{margin:0;min-width:0}
+.figs img{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--rule);border-radius:3px}
+figcaption{font-family:var(--sans);font-size:.875rem;color:var(--muted);margin-top:.4rem;line-height:1.45}
+footer{font-family:var(--sans);font-size:.875rem;color:var(--muted);padding-top:1.25rem;border-top:1px solid var(--rule)}
+.math{font-style:italic}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="top">
+  <p class="kicker">Code, data and figures</p>
+  <h1>Gibbs-type allelic partitions of Λ-coalescents: a rigidity theorem</h1>
+  <p class="authors">Roberta R. Albuquerque, Antônio M. S. Macêdo and Raydonal Ospina</p>
+  <p class="status">Manuscript submitted to The Annals of Applied Probability, 2026</p>
+  <nav class="links" aria-label="Project links">
+    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity">Repository</a>
+    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/main/data">Data files</a>
+    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/docs/COMPUTATION.md">Computations in full</a>
+    <a href="#cite">Cite</a>
+  </nav>
+</header>
+<main>
+<section id="result">
+  <h2>The result</h2>
+  <p class="lead">Run a Λ-coalescent with mutation at rate θ/2 per lineage, under the infinitely-many-alleles model. The allelic partition of a sample is of Gibbs type only when the genealogy is Kingman's coalescent, Λ = cδ₀. In that case the law is the Ewens sampling formula.</p>
+  <p>Gibbs type means a Chinese-restaurant seating rule that sees each class only through its size. For indices σ∈(0,1) and σ&lt;0 the proof uses a positivity certificate: the Gibbs defect 𝒟₆ at sample size six is written as N/D, with N and D polynomials whose coefficients are all positive integers.</p>
+</section>
+
+<section id="proof">
+  <h2>How the proof works</h2>
+  <p>The rate of jumps of the coalescent depends on Λ only through its moments h<sub>j</sub> = ∫(1−x)<sup>j</sup> Λ(dx). The EPPF of the allelic partition solves a recursion in the sample size (Theorem 3.2). The paper organises the equations by sectors, the sets of partitions with a fixed d = n − k, where n is the sample size and k the number of classes.</p>
+  <ol class="levels">
+    <li><strong>d = 0 and d = 1</strong> are vacuous: they carry one identity between them and constrain nothing.</li>
+    <li><strong>d = 2</strong> gives the first constraint, the obstruction 𝒪ₙ = 0. With h₀ = 1 it fixes h₂, h₃, h₄ as rational functions of (σ, θ, h₁). On σ = 0 it forces Λ = cδ₀. For σ∈(0,1) it leaves a window of h₁ at every σ &gt; 0.</li>
+    <li><strong>d = 3</strong> at sample size six closes the window. The Gibbs defect 𝒟₆(σ, θ, h₁) is written as N/D, with all coefficients of N and D positive, so 𝒟₆ &gt; 0 on the whole parameter box (Theorems 5.10 and 5.11).</li>
+  </ol>
+  <p>The step from the sector equations to N/D is an elimination. The repository derives it twice by routes that share no code, and checks it coefficient by coefficient against the data files.</p>
+</section>
+
+<section id="certificates">
+  <h2>The certificates</h2>
+  <p>Each file stores N and D as <code>{"terms": [[[i, j, k], coefficient], ...]}</code>, where i, j, k are the exponents of a, b, c.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>File</th><th>Substitution</th><th>N</th><th>D</th></tr></thead>
+    <tbody>
+    <tr><td><code>certificate-d3.json</code></td><td>σ = a/(1+a), θ = b, h₁ = c/(1+c)</td><td>1520 terms, degree 32</td><td>2480 terms, degree 32</td></tr>
+    <tr><td><code>certificate-d3-negative.json</code></td><td>σ = −a, θ = b, h₁ = c/(1+c)</td><td>1584 terms, degree 37</td><td>3808 terms, degree 44</td></tr>
+    </tbody></table></div>
+  <p>Then 𝒟₆ = N/D exactly. Each substitution is a bijection from (0,∞)³ onto the open parameter box, so positive coefficients give 𝒟₆ &gt; 0 there. The faces h₁ = 0 and h₁ = 1 are handled as in the proof of Theorem 5.10. SHA-256 sums are in <code>data/SHA256SUMS</code>.</p>
+  <h3>Verify it yourself</h3>
+  <pre><code>git clone https://github.com/Raydonal/gibbs-allelic-rigidity
+cd gibbs-allelic-rigidity
+make check          # ~20 s, Python standard library only; ends "All checks passed."
+make certificates   # ~14 + 20 min, needs sympy: derive both certificates from scratch
+make simulation     # ~1 min: Monte Carlo against the EPPF recursion
+make figures        # ~30 s, needs numpy + matplotlib</code></pre>
+  <p>The identity 𝒟₆ = N/D is not checked by sampling. <code>derive_certificate.py</code> computes 𝒟₆ symbolically along two routes. Route 1 uses the paper's displayed equations. Route 2 is a first-step analysis of the coalescent on labelled partitions and uses none of them. The script asserts that both give the same h₂, h₃, h₄ and the same reduced N/D, that every coefficient is positive, and that the result equals the data file. Details are in <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/docs/COMPUTATION.md">docs/COMPUTATION.md</a>.</p>
+</section>
+
+<section id="figures">
+  <h2>Figures</h2>
+  <p>None of these is in the paper. They are produced by <code>figures/make_figures.py</code> from the data files and the exact code.</p>
+  <div class="figs">
+    <figure><img src="assets/fig1_simulation.png" alt="Monte Carlo frequencies against the exact law of the allelic partition of six individuals, for five measures" loading="lazy">
+      <figcaption><strong>Fig. 1.</strong> Monte Carlo (10⁶ replicates per model) against the exact law N(λ)p(λ) of the allelic partition of six individuals, for five measures Λ.</figcaption></figure>
+    <figure><img src="assets/fig2_defect.png" alt="Heat map of log10 of the Gibbs defect over the parameter box" loading="lazy">
+      <figcaption><strong>Fig. 2.</strong> log₁₀ 𝒟₆ over the whole box, evaluated from the certificate. The defect vanishes only as σ → 0.</figcaption></figure>
+    <figure><img src="assets/fig2b_small_sigma.png" alt="Ratio of the defect to sigma squared tending to one as sigma tends to zero" loading="lazy">
+      <figcaption><strong>Fig. 2b.</strong> 𝒟₆/(σ²A₂) → 1 as σ → 0: the σ² law of eq. (46).</figcaption></figure>
+    <figure><img src="assets/fig3_coefficients.png" alt="Coefficients of the polynomials N and D, all positive integers" loading="lazy">
+      <figcaption><strong>Fig. 3.</strong> The coefficients of N and D, all positive integers.</figcaption></figure>
+    <figure><img src="assets/fig4_exponents.png" alt="Exponent sigma-star of alpha from the obstruction against 2 minus alpha, with finite-n roots" loading="lazy">
+      <figcaption><strong>Fig. 4.</strong> σ⋆(α) from the obstruction against 2 − α from the σ-diversity, with the finite-n roots of 𝒪ₙ = 0.</figcaption></figure>
+    <figure><img src="assets/fig5_windows.png" alt="Windows of h1 left open by sector d=2 alone, and the residual from sectors d at least 3" loading="lazy">
+      <figcaption><strong>Fig. 5.</strong> Sector d=2 alone leaves a window of h₁ at every σ &gt; 0 (left). The sectors d ≥ 3 do not: the residual is positive and grows with n (right).</figcaption></figure>
+  </div>
+</section>
+
+<section id="cite">
+  <h2>How to cite</h2>
+  <p>The paper is a manuscript with no DOI yet. The repository metadata is in <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/CITATION.cff"><code>CITATION.cff</code></a>.</p>
+<pre><code>@unpublished{AlbuquerqueMacedoOspina2026,
+  author = {Albuquerque, Roberta R. and Mac{\^e}do, Ant{\^o}nio M. S. and Ospina, Raydonal},
+  title  = {Gibbs-type allelic partitions of {$\Lambda$}-coalescents: a rigidity theorem},
+  year   = {2026},
+  note   = {Manuscript}
+}</code></pre>
+</section>
+</main>
+<footer>
+  <p>Licence: code MIT, data (<code>data/</code>) CC BY 4.0. See <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/LICENSE">LICENSE</a>.</p>
+</footer>
+</body>
+</html>
