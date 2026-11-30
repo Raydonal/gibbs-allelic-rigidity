@@ -3,6 +3,12 @@
 Code, data and figures for *Gibbs-type allelic partitions of Λ-coalescents: a rigidity theorem*,
 by R. R. Albuquerque, A. M. S. Macêdo and R. Ospina (2026, manuscript prepared for submission).
 
+> **Revised version.** The paper has been rewritten and shortened as *Allelic partitions of
+> Λ-coalescents given the number of alleles: sufficiency and Gibbs rigidity* (to be posted as
+> version 2 of arXiv:2611.30994). Its programs and its certificate are in [`arxiv-v2/`](arxiv-v2/).
+> Everything else in this repository belongs to the first version and is kept unchanged; it is also
+> frozen at the tag [`arxiv-v1`](https://github.com/Raydonal/gibbs-allelic-rigidity/tree/arxiv-v1).
+
 [Project page](https://raydonal.github.io/gibbs-allelic-rigidity/) · [Paper status](#how-to-cite) · [Licence](#licence)
 
 ## The result
