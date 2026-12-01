@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gibbs-type allelic partitions of Λ-coalescents: code and certificates</title>
-<meta name="description" content="Code, data and figures for a rigidity theorem on Gibbs-type allelic partitions of Lambda-coalescents.">
+<title>Allelic partitions of Λ-coalescents given the number of alleles: code and data</title>
+<meta name="description" content="Programs and certificate for a paper on the allelic partitions of Lambda-coalescents: sufficiency of the number of alleles and Gibbs rigidity at sample size six.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Source+Code+Pro:wght@400&display=swap">
 <style>
-/* Layout: single reading column, 44rem, quiet rules between sections; figures in a responsive grid. */
+/* Layout: single reading column, 44rem, quiet rules between sections. */
 :root{
   --bg:#fbfbf9; --fg:#1d2127; --muted:#566070; --rule:#d9dce1; --accent:#1f4e79; --code-bg:#eef0f3; --card:#ffffff;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -69,163 +69,128 @@ footer{font-family:var(--sans);font-size:.875rem;color:var(--muted);padding-top:
 .fig p{font-family:var(--sans);font-size:.95rem;line-height:1.55;margin:0 0 .5rem}
 .fig p strong{color:var(--muted);font-weight:600}
 .math{font-style:italic}
+.display{text-align:center;margin:0 0 1rem}
+.fig{margin:1.25rem 0 1.5rem}
+.fig figcaption{margin-top:.5rem}
+caption{caption-side:top;text-align:left;font-size:.875rem;color:var(--muted);padding-bottom:.5rem}
 </style>
+
 <script>window.MathJax={tex:{inlineMath:[['\\(','\\)']]}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
 </head>
 <body>
 <header class="top">
-  <p class="kicker">Code, data and figures</p>
-  <h1>Gibbs-type allelic partitions of Λ-coalescents: a rigidity theorem</h1>
+  <p class="kicker">Code and data</p>
+  <h1>Allelic partitions of Λ-coalescents given the number of alleles: sufficiency and Gibbs rigidity</h1>
   <p class="authors">Roberta R. Albuquerque, Antônio M. S. Macêdo and Raydonal Ospina</p>
-  <p class="status">Manuscript prepared for submission, 2026</p>
+  <p class="status">Revised version, December 2026 · earlier version: <a href="https://arxiv.org/abs/2611.30994">arXiv:2611.30994</a></p>
   <nav class="links" aria-label="Project links">
-    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity">Repository</a>
-    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/main/data">Data files</a>
-    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/docs/COMPUTATION.md">Computations in full</a>
-    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/main/arxiv-v2">Revised version (arxiv-v2)</a>
+    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/main/arxiv-v2">Programs (arxiv-v2)</a>
+    <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/arxiv-v2/supplementary/certificate-n6.json">Certificate file</a>
+    <a href="#reproduce">Reproduce</a>
+    <a href="v1/">First version</a>
     <a href="#cite">Cite</a>
   </nav>
-  <p class="status">This page describes the first version of the paper. The revised version, <em>Allelic partitions of Λ-coalescents given the number of alleles: sufficiency and Gibbs rigidity</em>, has its programs and certificate in the folder <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/main/arxiv-v2">arxiv-v2</a>; the material of the first version is frozen at the tag <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/arxiv-v1">arxiv-v1</a>.</p>
 </header>
 <main>
-<section id="result">
-  <h2>The result</h2>
-  <p class="lead">Run a Λ-coalescent with mutation at rate θ/2 per lineage, under the infinitely-many-alleles model. The allelic partition of a sample is of Gibbs type only when the genealogy is Kingman's coalescent, Λ = cδ₀. In that case the law is the Ewens sampling formula.</p>
-  <p>Gibbs type means a Chinese-restaurant seating rule that sees each class only through its size. For σ∈(0,1) the proof uses a positivity certificate: the Gibbs defect 𝒟₆ at sample size six is written as N/D, with N and D polynomials whose coefficients are all positive integers. A second certificate confirms σ&lt;0, which the paper also settles by an elementary argument at sample size four.</p>
+<section id="question">
+  <h2>The question</h2>
+  <p class="lead">Sample \(n\) individuals, follow their genealogy back in time with a Λ-coalescent, and let neutral mutations fall on its branches at rate \(\theta/2\), each creating a new allele. The individuals that share an allele form the blocks of the <em>allelic partition</em> \(\Pi_n\), and \(K_n\) is its number of blocks.</p>
+  <p>Under Kingman's coalescent, \(\Lambda=c\delta_0\), the law of \(\Pi_n\) is the Ewens sampling formula, and two facts follow. Given \(K_n\), the partition does not depend on \(\theta\), so \(K_n\) is sufficient for \(\theta\). And the partition is of <em>Gibbs type</em>: its probabilities factor as \(V_{n,k}\prod_j(1-\sigma)_{n_j-1}\), with \(\sigma=0\). The paper asks which Λ-coalescents keep either property.</p>
+  <figure class="fig">
+    <img src="img/fig-genealogy.png" width="959" height="576" alt="A coalescent tree on eight leaves with five mutations marked as dots, and below it the allelic partition {1}, {2,3,4}, {5}, {6,7}, {8}.">
+    <figcaption>A coalescent tree with mutations and the allelic partition it induces, for \(n=8\). Lineages run from the present into the past and coalesce; a Λ-coalescent allows more than two of them to merge at once, as in the triple merger of 2, 3, 4. Each mutation (dot) creates an allele not seen before, so the first mutation above a leaf closes its class. (Figure 1 of the paper.)</figcaption>
+  </figure>
 </section>
 
-<section id="terms-section">
-<aside class="keyterms" id="terms" aria-labelledby="terms-h">
-  <h2 id="terms-h">Key terms</h2>
-  <dl>
-    <dt>Λ-coalescent</dt><dd>A random genealogy in which any group of lineages can merge at once. A finite measure Λ on [0,1] sets the merger rates. Λ = cδ₀ is Kingman's coalescent, where only pairs merge.</dd>
-    <dt>Mutation rate θ</dt><dd>Each lineage mutates at rate θ/2. In the infinitely-many-alleles model every mutation creates a new allele.</dd>
-    <dt>Allelic partition</dt><dd>The partition of a sample into classes of individuals that carry the same allele, described by its class sizes λ = (n₁, …, n<sub>k</sub>).</dd>
-    <dt>EPPF p(λ)</dt><dd>Exchangeable partition probability function: the probability of one particular labelled partition with class sizes λ. The probability of the size profile λ is N(λ)p(λ), where N(λ) counts the labelled partitions with those sizes.</dd>
-    <dt>Gibbs type, index σ</dt><dd>The EPPF has the form p = V<sub>n,k</sub> ∏ⱼ(1−σ)<sub>nⱼ−1</sub>: apart from a factor depending on (n, k), each class contributes through its size only. The paper treats every σ&lt;1 and σ = −∞; σ = 0 is the Ewens case.</dd>
-    <dt>Ewens formula</dt><dd>The law of the allelic partition under Kingman's coalescent with mutation. It is of Gibbs type with σ = 0.</dd>
-    <dt>Moments h<sub>j</sub></dt><dd>h<sub>j</sub> = ∫(1−x)<sup>j</sup> Λ(dx). Every merger rate is a linear combination of these, so they are the coordinates in which the equations are written.</dd>
-    <dt>Sector d = n − k</dt><dd>The set of partitions of a sample of size n into k classes with n − k fixed. The recursion for the EPPF splits into one system per sector.</dd>
-    <dt>Obstruction 𝒪ₙ</dt><dd>The scalar condition that sector d = 2 imposes on (Λ, θ, σ). A Gibbs law must satisfy 𝒪ₙ = 0 for every n.</dd>
-    <dt>Gibbs defect 𝒟₆</dt><dd>At sample size six, the difference u(3,2,1) − u(2,2,2) of the normalised weights u(λ) = p(λ)/∏ⱼ(1−σ)<sub>nⱼ−1</sub>, on the solution of sector d = 2. A Gibbs law has 𝒟₆ = 0.</dd>
-    <dt>Certificate N/D</dt><dd>The identity 𝒟₆ = N/D, with N and D polynomials in (a, b, c) whose coefficients are all positive integers. It shows 𝒟₆ &gt; 0.</dd>
-  </dl>
-</aside>
-</section>
+<section id="results">
+  <h2>The results</h2>
 
-<section id="proof">
-  <h2>How the proof works</h2>
-  <p>The rate of jumps of the coalescent depends on Λ only through its moments h<sub>j</sub> = ∫(1−x)<sup>j</sup> Λ(dx). The EPPF of the allelic partition solves a recursion in the sample size (Theorem 3.2). The paper organises the equations by sectors, the sets of partitions with a fixed d = n − k, where n is the sample size and k the number of classes.</p>
-  <ol class="levels">
-    <li><strong>d = 0 and d = 1</strong> are vacuous: they carry one identity between them and constrain nothing.</li>
-    <li><strong>d = 2</strong> gives the first constraint, the obstruction 𝒪ₙ = 0. With h₀ = 1 it fixes h₂, h₃, h₄ as rational functions of (σ, θ, h₁). On σ = 0 it forces Λ = cδ₀. For σ∈(0,1) it leaves a window of h₁ at every σ &gt; 0.</li>
-    <li><strong>d = 3</strong> at sample size six closes the window. The Gibbs defect 𝒟₆(σ, θ, h₁) is written as N/D, with all coefficients of N and D positive, so 𝒟₆ &gt; 0 on the whole parameter box (Theorems 5.10 and 5.11).</li>
-  </ol>
-  <p>The step from the sector equations to N/D is an elimination. The repository derives it twice by routes that share no code, and checks it coefficient by coefficient against the data files.</p>
-</section>
+  <h3>The edge ratio (Theorem 4.1)</h3>
+  <p>The probabilities of the configurations with at least \(n-2\) blocks have closed forms in the moments \(h_j=\int(1-x)^j\,\Lambda(dx)\). Let the first \(n-1\) individuals form one pair and singletons. Then individual \(n\) joins the pair with probability \(R_n\) times the probability that it joins a given singleton, and</p>
+  <p class="display">\(R_n\ge 2\), with equality if and only if \(\Lambda=c\delta_0\), and \(R_n=+\infty\) if and only if \(\Lambda=c\delta_1\).</p>
+  <figure class="fig">
+    <img src="img/fig-edge-ratio.png" width="897" height="280" alt="Individual n with two arrows: weight R_n towards the block {1,2} and weight 1 towards the singleton {3}; further singletons {4} to {n-1} on the right.">
+    <figcaption>The edge ratio. Under the Ewens sampling formula the ratio is 2, the ratio of the block sizes; under a Gibbs partition of type σ it is \((2-\sigma)/(1-\sigma)\). (Figure 2 of the paper.)</figcaption>
+  </figure>
+  <p>The excess over 2 comes from triple mergers: for \(n=4\), \(R_4=2+(g_3-3h_2)(g_3+\theta)/(2g_3h_2)\), where \(g_3-3h_2=\int x(4-3x)\,\Lambda(dx)\) is the total rate at which, among four lineages, an event merges at least three of them.</p>
 
-<section id="certificates">
-  <h2>The certificates</h2>
-  <p>Each file stores N and D as <code>{"terms": [[[i, j, k], coefficient], ...]}</code>, where i, j, k are the exponents of a, b, c.</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>File</th><th>Substitution</th><th>N</th><th>D</th></tr></thead>
+  <h3>Sufficiency of the number of alleles (Theorem 5.1)</h3>
+  <p>For each \(n\ge4\), \(K_n\) is sufficient for \(\theta\) if and only if \(\Lambda=c\delta_0\) (Kingman) or \(\Lambda=c\delta_1\) (star-shaped coalescent). For every Λ, given \(K_n=n-2\), the probability of the configuration \((3,1^{n-3})\) equals \(R_n/(R_n+3(n-3)/4)\ge 8/(3n-1)\), with equality only for Kingman's coalescent; when Λ is concentrated neither at 0 nor at 1, it is strictly increasing in \(\theta\). For \(n\le3\), \(K_n\) is always sufficient.</p>
+
+  <h3>Gibbs rigidity at a fixed mutation rate (Theorem 6.1)</h3>
+  <p>Fix \(\theta>0\). The allelic partition of <strong>six</strong> individuals is of Gibbs type, for some \(\sigma\in[-\infty,1)\), if and only if \(\Lambda=c\delta_0\); then every \(\Pi_n\) follows the Ewens sampling formula with parameter \(\theta/c\). The same holds for every \(n\ge6\) and for the partition of \(\mathbb N\).</p>
+  <p><strong>Five individuals do not suffice</strong> (Proposition 6.4). For the Lebesgue measure (the Bolthausen–Sznitman coalescent) at \(\theta=2/3\), \(R_4=R_5=4\): the partitions of four and five individuals are of Gibbs type \(2/3\), but \(R_6=549/137\ne4\), and the partition of six is of no Gibbs type. By scaling, the same happens for \((3\theta/2)\cdot\)Lebesgue at every \(\theta>0\).</p>
+  <p>Gibbs types \(\sigma\in[-\infty,0]\) are excluded already at sample size four, through \(R_n\) (Corollary 4.2). For \(\sigma\in(0,1)\) the proof rests on an exact identity (Lemma 6.6) that writes the Gibbs defect at sample size six as a rational function in coordinates \(a=\sigma/(1-\sigma)\), \(b=\theta\), \(c=h_1/(1-h_1)\) (with \(h_0=1\)), whose numerator contains a polynomial \(Q\) of total degree 18 with <strong>530 coefficients, all positive integers</strong>. Since \(a,b,c>0\), the defect never vanishes.</p>
+
+  <h3>The edge index for large samples (Proposition 7.2)</h3>
+  <p>The <em>edge index</em> \(\sigma^{(n)}=(R_n-2)/(R_n-1)\in[0,1]\) is the Gibbs type that the configurations with \(n-2\) blocks would indicate. As \(n\to\infty\) it tends to 0 when Λ has an atom at 0; to \(\sigma_\star(\alpha)=(2-\alpha)(1+\alpha)/(1+3\alpha-\alpha^2)\) for a density \(f(x)\sim Cx^{1-\alpha}\) near 0 with \(1&lt;\alpha&lt;2\), for instance Beta\((2-\alpha,\alpha)\); to \((4+\theta)/(6+\theta)\) for Bolthausen–Sznitman; and to 1 when \(0&lt;\alpha&lt;1\).</p>
+  <div class="table-wrap">
+  <table>
+    <caption>Edge index σ<sup>(n)</sup>, rounded to four decimals, with its limit (Table 1 of the paper). BS: Bolthausen–Sznitman.</caption>
+    <thead><tr><th scope="col">Λ, θ</th><th scope="col">n = 4</th><th scope="col">n = 10</th><th scope="col">n = 100</th><th scope="col">n = 1000</th><th scope="col">limit</th></tr></thead>
     <tbody>
-    <tr><td><code>certificate-d3.json</code></td><td>σ = a/(1+a), θ = b, h₁ = c/(1+c)</td><td>1520 terms, degree 32</td><td>2480 terms, degree 32</td></tr>
-    <tr><td><code>certificate-d3-negative.json</code></td><td>σ = −a, θ = b, h₁ = c/(1+c)</td><td>1584 terms, degree 37</td><td>3808 terms, degree 44</td></tr>
-    </tbody></table></div>
-  <p>Then 𝒟₆ = N/D exactly. Each substitution is a bijection from (0,∞)³ onto the open parameter box, so positive coefficients give 𝒟₆ &gt; 0 there. The faces h₁ = 0 and h₁ = 1 are handled as in the proof of Theorem 5.10. SHA-256 sums are in <code>data/SHA256SUMS</code>.</p>
-  <h3>Verify it yourself</h3>
-  <pre><code>git clone https://github.com/Raydonal/gibbs-allelic-rigidity
-cd gibbs-allelic-rigidity
-make check          # ~20 s, Python standard library only; ends "All checks passed."
-make certificates   # ~14 + 20 min, needs sympy: derive both certificates from scratch
-make simulation     # ~1 min: Monte Carlo against the EPPF recursion
-make figures        # ~30 s, needs numpy + matplotlib</code></pre>
-  <p>The identity 𝒟₆ = N/D is not checked by sampling. <code>derive_certificate.py</code> computes 𝒟₆ symbolically along two routes. Route 1 uses the paper's displayed equations. Route 2 is a first-step analysis of the coalescent on labelled partitions and uses none of them. The script asserts that both give the same h₂, h₃, h₄ and the same reduced N/D, that every coefficient is positive, and that the result equals the data file. Details are in <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/docs/COMPUTATION.md">docs/COMPUTATION.md</a>.</p>
-</section>
-
-<section id="checks" class="checks">
-  <h2>What the checks establish</h2>
-  <p>Four programs back the claims. They differ in what they compute and in what a pass means. The theorem rests on two things: the signs of the certificate coefficients, and the identity 𝒟₆ = N/D that the elimination produces. The other checks confirm the paper's numbers and its recursion.</p>
-
-  <h3>1. <code>make check</code>: every number in the paper</h3>
-  <p><strong>What is computed.</strong> <code>verify/verify_paper.py</code> runs 19 numbered steps in exact rational arithmetic (<code>fractions.Fraction</code>). It rebuilds the EPPF from the recursion of Theorem 3.2 and recomputes the paper's tables and exact rationals from it: the two-step certificate (Table 2), the deformation coefficient C₅,₃ − 1 (Table 3), the windows and residuals (Table 4), the roots of 𝒪ₙ = 0 (Table 5), the σ = 0 mechanism, and the closed forms of Lemma 5.9, Corollaries 5.14 and 6.6 and Appendix F. Step 1 checks the normalisation Σ N(λ)p(λ) = 1 for Kingman and for Beta(2−α, α) with α = 1 and 3/2, for n = 1 to 7. Step 2 checks the Ewens formula for every partition up to n = 8. Step 13 makes 2400 exact comparisons of the closed form of 𝒪ₙ with the EPPF recursion.</p>
-  <p><strong>What a pass means.</strong> The run ends with <code>All checks passed.</code> Steps 15 and 18 must also print their <code>N:</code> and <code>D:</code> lines. A missing certificate file is an error, not a skipped step.</p>
-  <p><strong>What it supports.</strong> Every number in the paper is what the stated recursion gives. Step 12 shows the normalisation check has power: five deliberate corruptions of the recursion (for example, deleting the conversion factor C(n<sub>j</sub>,i)/C(n,i), or swapping the index convention g<sub>n,k</sub> ↔ g<sub>n,n−k+1</sub>) each break it. The script cannot show that the recursion describes the process (item 4) or that 𝒟₆ = N/D (item 3).</p>
-
-  <h3>2. Certificate check: signs, degrees, faces</h3>
-  <p><strong>What is computed.</strong> <code>certificate/check_certificate.py</code> and the independent <code>check_certificate.R</code> (arbitrary-precision integers through <code>gmp</code>) read the two JSON files. They count the monomials, read off the degrees, assert that all 4000 + 5392 coefficients are positive, and test the faces h₁ = 0 (95 and 155 monomials free of c, all positive) and h₁ = 1 (degree 15 in c for N and D, positive leading coefficients). The Python checker also compares N/D with 𝒟₆ from the recursion at six rational points per branch. At σ = 1/2, θ = 1, h₁ = 1/2 both checkers give 112605632/1310683390625.</p>
-  <p><strong>What a pass means.</strong> Both end with <code>All checks passed.</code> and print <code>OK</code> on every line.</p>
-  <p><strong>What it supports.</strong> The positivity half of Theorems 5.10 and 5.11. It does not show that N/D is 𝒟₆ everywhere: six points do not determine a rational function of degree 32.</p>
-
-  <h3>3. Two-route derivation of the certificates</h3>
-  <p><strong>What is computed.</strong> <code>certificate/derive_certificate.py</code> (sympy) derives 𝒟₆ symbolically along two routes that share no code. Route 1 uses the paper's displayed equations. Route 2 is a first-step analysis of the coalescent on labelled partitions. It reads the data file only in its last step.</p>
-  <p><strong>What a pass means.</strong> The reference logs show that h₂, h₃, h₄ from the two routes differ by exactly 0, that the two reduced N/D agree coefficient by coefficient, and that all 1520 + 2480 (and 1584 + 3808) coefficients equal those of the data files. Runs take 838 s (σ∈(0,1)) and 1217 s (σ&lt;0).</p>
-  <p><strong>What it supports.</strong> 𝒟₆ = N/D as an identity of rational functions, not an agreement at sample points. With the signs from item 2, this is the proof of Theorems 5.10 and 5.11 from the sector equations.</p>
-
-  <h3>4. Monte Carlo against the process</h3>
-  <p><strong>What is computed.</strong> <code>simulation/simulate_allelic.py</code> simulates the coalescent with mutation (Gillespie algorithm, closed-form merger rates, not Lemma 2.1) for n = 6, θ = 1, 10⁶ replicates and seed 20261029, for five measures Λ. It compares the frequency of each of the 11 size profiles with N(λ)p(λ) from the recursion, through a χ² test on 10 degrees of freedom.</p>
-  <p><strong>What a pass means.</strong> All p-values exceed 0.001. The reference run gives 0.075, 0.253, 0.372, 0.892 and 0.921. Against the recursion with the conversion factor deleted, χ² is between 3.2·10⁵ and 6.6·10⁵.</p>
-  <p><strong>What it supports.</strong> Theorem 3.2 describes the process, and the test would detect the error it was designed against. It does not bear on the theorem: the Gibbs defects are as small as 8.9·10⁻⁵ in relative terms (Table 4), which Monte Carlo could not separate from zero with fewer than about 10¹⁰ replicates.</p>
-</section>
-
-<section id="figures">
-  <h2>Figures</h2>
-  <p>None of these is in the paper. They are produced by <code>figures/make_figures.py</code> from the data files and the exact code (<code>make figures</code> draws all of them). Theorem, table and equation numbers are those of the v14 manuscript.</p>
-  <div class="figlist">
-    <article class="fig"><img src="assets/fig1_simulation.png" alt="Monte Carlo frequencies against the exact law of the allelic partition of six individuals, for five measures" loading="lazy">
-      <h3>Fig. 1. Simulation against the exact recursion</h3>
-      <p><strong>What is plotted.</strong> Sample size n = 6, θ = 1, five measures Λ (Kingman, Bolthausen–Sznitman, Beta(1/2,3/2), δ<sub>1/2</sub>, δ₀ + δ₁). Left: the exact probability N(λ)p(λ) of each of the 11 size profiles (bars, log scale) and the frequency in 10⁶ simulated coalescents (points, ±3 s.e.). Right: z-scores (Monte Carlo − exact)/s.e.; the legend gives the χ² p-value.</p>
-      <p><strong>How to read it.</strong> Points on the bar tops, and z-scores scattered around 0 inside the grey band |z| &lt; 2, mean agreement. A few of the 55 z-scores lie slightly outside the band.</p>
-      <p><strong>What it means for the result.</strong> The recursion of Theorem 3.2 (Appendix E.1), on which every exact computation rests, describes the coalescent with mutation.</p>
-      <p><strong>Reproduce.</strong> <code>make simulation</code>, then <code>make figures</code>; data in <code>results/simulation_n6.json</code>.</p></article>
-    <article class="fig"><img src="assets/fig2_defect.png" alt="Heat map of log10 of the Gibbs defect over the parameter box" loading="lazy">
-      <h3>Fig. 2. The Gibbs defect on the whole parameter box</h3>
-      <p><strong>What is plotted.</strong> log₁₀ 𝒟₆(σ, θ, h₁) for σ and h₁ in (0,1), in three panels θ = 0.5, 1, 3, evaluated from N/D of <code>certificate-d3.json</code> on a 200 × 200 grid (colour scale clipped to [−9, 0], white contours at −8 to −1). Positive coefficients keep the floating-point evaluation free of cancellation.</p>
-      <p><strong>How to read it.</strong> Every cell has a finite colour: no sign change, no zero. The value falls with σ, from order 10⁻¹ near σ = 1 to below 10⁻⁸ at the left edge.</p>
-      <p><strong>What it means for the result.</strong> Theorem 5.10 states 𝒟₆ &gt; 0 on this box. The picture shows its size. The proof is the sign of the coefficients, not the grid.</p>
-      <p><strong>Reproduce.</strong> <code>python3 figures/make_figures.py 2</code>; data in <code>data/certificate-d3.json</code>.</p></article>
-    <article class="fig"><img src="assets/fig2b_small_sigma.png" alt="Ratio of the defect to sigma squared tending to one as sigma tends to zero" loading="lazy">
-      <h3>Fig. 2b. The small-σ law</h3>
-      <p><strong>What is plotted.</strong> The ratio 𝒟₆/(σ²A₂) against σ (log–log, σ from 10⁻⁴ to 0.95) for (θ, h₁) = (0.5, 0.5), (1, 0.1), (1, 0.9), (3, 0.5). 𝒟₆ comes from the certificate, A₂(θ, h₁) from eq. (46).</p>
-      <p><strong>How to read it.</strong> A curve at height 1 means 𝒟₆ = σ²A₂. The curves are flat at 1 for small σ and rise steeply as σ approaches 1, where the σ² law no longer describes 𝒟₆.</p>
-      <p><strong>What it means for the result.</strong> 𝒟₆ vanishes at σ = 0, the Kingman stratum, to exact order σ². Verify step 19 gives 𝒟₆/(σ²A₂) − 1 = +3.4·10⁻⁴ at σ = 10⁻⁴ and +3.4·10⁻⁸ at σ = 10⁻⁸ for θ = 1, h₁ = 1/2.</p>
-      <p><strong>Reproduce.</strong> <code>python3 figures/make_figures.py 2</code>; <code>make check</code> (step 19).</p></article>
-    <article class="fig"><img src="assets/fig3_coefficients.png" alt="Coefficients of the polynomials N and D, all positive integers" loading="lazy">
-      <h3>Fig. 3. The certificate coefficients</h3>
-      <p><strong>What is plotted.</strong> Histograms of log₁₀ of the coefficients of N (blue) and D (orange), for <code>certificate-d3.json</code> (left, σ∈(0,1)) and <code>certificate-d3-negative.json</code> (right, σ&lt;0). The legends give the monomial counts and the smallest coefficient.</p>
-      <p><strong>How to read it.</strong> Nothing lies at or below zero: the smallest coefficients are 96 and 768 (left) and 26264 and 5607168 (right). The shape of the histograms is incidental, and the largest coefficients reach about 10²⁰ to 10²¹.</p>
-      <p><strong>What it means for the result.</strong> All 9392 coefficients are positive, so N/D &gt; 0 for a, b, c &gt; 0, the positivity half of Theorems 5.10 and 5.11. The substitutions map (0,∞)³ onto the parameter box.</p>
-      <p><strong>Reproduce.</strong> <code>python3 figures/make_figures.py 3</code>; data in <code>data/</code>; signs by <code>certificate/check_certificate.py</code>.</p></article>
-    <article class="fig"><img src="assets/fig4_exponents.png" alt="Exponent sigma-star of alpha from the obstruction against 2 minus alpha, with finite-n roots" loading="lazy">
-      <h3>Fig. 4. Two exponents that must agree</h3>
-      <p><strong>What is plotted.</strong> For the measures Beta(2−α, α), α from 1.02 to 1.98: the dashed line 2 − α, the index σ forced by the σ-diversity, and the solid curve σ⋆(α), the index forced by 𝒪ₙ = 0 as n → ∞. Markers are the roots σ of 𝒪ₙ = 0 at θ = 1, for n = 4, 50 and 1000.</p>
-      <p><strong>How to read it.</strong> The markers approach the solid curve as n grows. The curves separate everywhere except at α = 2, the Kingman limit.</p>
-      <p><strong>What it means for the result.</strong> A Gibbs law with σ∈(0,1) needs both exponents to hold at once, so a regularly varying Λ of index α∈(1,2) is excluded. This is the mechanism of part (A) of the classification theorem. The certificate removes the hypothesis.</p>
-      <p><strong>Reproduce.</strong> <code>python3 figures/make_figures.py 4</code>; <code>make check</code> (step 10).</p></article>
-    <article class="fig"><img src="assets/fig5_windows.png" alt="Windows of h1 left open by sector d=2 alone, and the residual from sectors d at least 3" loading="lazy">
-      <h3>Fig. 5. What sector d = 2 alone leaves open</h3>
-      <p><strong>What is plotted.</strong> Left: for θ = 1/2, 1, 3 and σ from 0.05 to 0.8, the window 𝓗₁₂(σ, θ) of h₁ for which the sector-d=2 solution is a moment sequence to order 12; at σ = 0 it is the point {1}. Right: the residual ε<sub>n</sub> (worst relative spread of u over the sectors of size n) at the left endpoint: ε₆ for the three θ, ε₇ and ε₈ for θ = 1.</p>
-      <p><strong>How to read it.</strong> Left: the bands are narrow but not points. Right: every ε<sub>n</sub> is positive, grows with σ and with n.</p>
-      <p><strong>What it means for the result.</strong> Sector d = 2 alone cannot exclude σ &gt; 0: each window is non-empty (Prop. 5.3, Table 4). Sectors d ≥ 3 leave a positive residual, proved at n = 6 (Theorem 5.10); growth at n = 7, 8 is measured.</p>
-      <p><strong>Reproduce.</strong> <code>python3 figures/make_figures.py 5</code>; <code>make check</code> (steps 8, 14).</p></article>
+      <tr><td>δ₀ + δ₁, θ = 1</td><td>0.3846</td><td>0.0553</td><td>0.0004</td><td>0.0000</td><td>0</td></tr>
+      <tr><td>Beta(1/2, 3/2), θ = 1</td><td>0.4118</td><td>0.4059</td><td>0.3946</td><td>0.3883</td><td>5/13 ≈ 0.3846</td></tr>
+      <tr><td>Beta(1/2, 3/2), θ = 5</td><td>0.6000</td><td>0.5318</td><td>0.4400</td><td>0.4037</td><td>5/13</td></tr>
+      <tr><td>BS, θ = 1</td><td>0.6923</td><td>0.6917</td><td>0.7070</td><td>0.7129</td><td>5/7 ≈ 0.7143</td></tr>
+      <tr><td>BS, θ = 5</td><td>0.8400</td><td>0.8218</td><td>0.8166</td><td>0.8177</td><td>9/11 ≈ 0.8182</td></tr>
+      <tr><td>Beta(3/2, 1/2), θ = 1</td><td>0.8824</td><td>0.8908</td><td>0.9391</td><td>0.9715</td><td>1</td></tr>
+    </tbody>
+  </table>
   </div>
+</section>
+
+<section id="certificate">
+  <h2>The certificate file</h2>
+  <p><a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/arxiv-v2/supplementary/certificate-n6.json"><code>arxiv-v2/supplementary/certificate-n6.json</code></a> holds the polynomials of Lemma 6.6 and Appendix A: \(Q\) (530 terms, degree 18), the denominator factors \(F_4\), \(F_8\), \(F_{16}\) (15, 70 and 396 terms) and \(\ell_4\), \(\ell_5\), \(\ell_6\) (keys <code>k4</code>, <code>k5</code>, <code>k6</code>; 6, 18 and 75 terms). Each entry <code>[[i, j, k], coefficient]</code> stands for coefficient · a<sup>i</sup> b<sup>j</sup> c<sup>k</sup>. Every coefficient is a positive integer.</p>
+</section>
+
+<section id="reproduce" class="checks">
+  <h2>Reproducing the computations</h2>
+  <p>Every proof is written out in the paper; the programs confirm its identities and exact values. All arithmetic is exact (rationals and integer polynomials), and every claim is an <code>assert</code>, so a truncated run is a failure. Requirements: Python 3 with sympy (tested with Python 3.10.12, sympy 1.14.0).</p>
+<pre><code>git clone https://github.com/Raydonal/gibbs-allelic-rigidity.git
+cd gibbs-allelic-rigidity/arxiv-v2/scripts
+bash verifica_tudo.sh     # about 9 minutes
+# last line: "Todas as verificacoes do manuscrito passaram."</code></pre>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Program</th><th scope="col">What it checks</th></tr></thead>
+    <tbody>
+      <tr><td><code>v1_recursao_e_borda.py</code></td><td>The recursion (2.4) against a brute-force first-step analysis on labelled lineages; the closed forms of Theorem 4.1; \(R_n\ge2\); the Bolthausen–Sznitman formula (4.7); the value 3633/2554 of Section 8.</td></tr>
+      <tr><td><code>v2_suficiencia.py</code></td><td>Theorem 5.1 and Corollary 4.3.</td></tr>
+      <tr><td><code>v3_n5_minimalidade.py</code></td><td>Lemma 6.3 and Proposition 6.4: five individuals do not suffice.</td></tr>
+      <tr><td><code>v4_certificado_d6.py</code></td><td>Derives the Gibbs defect at sample size six and the factorisation of Lemma 6.6, and checks the certificate file byte for byte.</td></tr>
+      <tr><td><code>v5_limites_borda.py</code></td><td>Lemma 7.1, Proposition 7.2 and Table 1.</td></tr>
+      <tr><td><code>v6_identidade_independente.py</code></td><td>A second check of identity (6.3) that shares no code with <code>v4</code>: its own recursion, 200 rational points and a full symbolic check, reading only the certificate file.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The comments and messages inside the programs are in Portuguese.</p>
+</section>
+
+<section id="first-version">
+  <h2>The first version</h2>
+  <p>The first version of the preprint, <em>Gibbs-type allelic partitions of Λ-coalescents: a rigidity theorem</em> (arXiv:2611.30994v1), organised the recursion by sectors and used a larger certificate at sample size six, with 4000 coefficients. The revised version supersedes it: it is shorter, uses a certificate with 530 coefficients, shows that five individuals do not suffice, and adds the results on sufficiency and on the edge index. The first version remains available: its <a href="v1/">project page</a>, and the repository as it stood, frozen at the tag <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/tree/arxiv-v1"><code>arxiv-v1</code></a>.</p>
 </section>
 
 <section id="cite">
   <h2>How to cite</h2>
-  <p>The paper is a manuscript with no DOI yet. The repository metadata is in <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/CITATION.cff"><code>CITATION.cff</code></a>.</p>
-<pre><code>@unpublished{AlbuquerqueMacedoOspina2026,
-  author = {Albuquerque, Roberta R. and Mac{\^e}do, Ant{\^o}nio M. S. and Ospina, Raydonal},
-  title  = {Gibbs-type allelic partitions of {$\Lambda$}-coalescents: a rigidity theorem},
-  year   = {2026},
-  note   = {Manuscript}
+<pre><code>@misc{AlbuquerqueMacedoOspina2026,
+  author        = {Albuquerque, Roberta R. and Mac{\^e}do, Ant{\^o}nio M. S.
+                   and Ospina, Raydonal},
+  title         = {Allelic partitions of {$\Lambda$}-coalescents given the number of alleles:
+                   sufficiency and {G}ibbs rigidity},
+  year          = {2026},
+  eprint        = {2611.30994},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.PR},
+  doi           = {10.48550/arXiv.2611.30994}
 }</code></pre>
 </section>
 </main>
 <footer>
-  <p>Licence: code MIT, data (<code>data/</code>) CC BY 4.0. See <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/LICENSE">LICENSE</a>.</p>
+  <p>Licence: see <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/Raydonal/gibbs-allelic-rigidity/blob/main/CITATION.cff">CITATION.cff</a> in the repository.</p>
 </footer>
 </body>
 </html>

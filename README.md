@@ -8,6 +8,9 @@ by R. R. Albuquerque, A. M. S. Macêdo and R. Ospina (2026, manuscript prepared 
 > version 2 of arXiv:2611.30994). Its programs and its certificate are in [`arxiv-v2/`](arxiv-v2/).
 > Everything else in this repository belongs to the first version and is kept unchanged; it is also
 > frozen at the tag [`arxiv-v1`](https://github.com/Raydonal/gibbs-allelic-rigidity/tree/arxiv-v1).
+> The [project page](https://raydonal.github.io/gibbs-allelic-rigidity/) now describes the revised
+> version; the page of the first version is at
+> [raydonal.github.io/gibbs-allelic-rigidity/v1/](https://raydonal.github.io/gibbs-allelic-rigidity/v1/).
 
 [Project page](https://raydonal.github.io/gibbs-allelic-rigidity/) · [Paper status](#how-to-cite) · [Licence](#licence)
 
